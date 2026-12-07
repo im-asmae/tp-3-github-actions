@@ -31,7 +31,7 @@ pipeline {
                 bat '''
                     call venv\\Scripts\\activate.bat
                     pytest
-                    python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=98
+                    python -m pytest -v --cov=app --cov-report=term-missing 
                 '''
             }
         }

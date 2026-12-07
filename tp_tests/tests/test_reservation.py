@@ -31,7 +31,7 @@ def test_reservation_4_unite(objet_stock):
 
     res=reservation.reserver(4)
 
-    assert res == "confirme"
+    assert res == "confirmee"
     assert objet_stock.quantite==1
 
 def test_reservation_2_unite(objet_stock):

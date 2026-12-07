@@ -1,14 +1,16 @@
-name: CI - Tests Python
+name: CI - Tests Python et Build Docker
 
 on:
   push:
+  pull_request:
 
 jobs:
+  # JOB 1 : Tests Python
   ex3:
     runs-on: ubuntu-latest
 
     steps:
-      - name: recuperer code
+      - name: Recuperer code
         uses: actions/checkout@v7
 
       - name: Configurer Python
@@ -16,11 +18,33 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: install requirements
+      - name: Installer requirements
         run: |
           pip install -r requirements-dev.txt
 
-      - name: run des tests
+      - name: Executer les tests
         run: |
-          pytest
           python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=98
+
+  # JOB 2 : Build et publication Docker
+  build:
+    needs: ex3
+
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+
+    permissions:
+      contents: read
+      id-token: write
+
+    with:
+      output: image
+      push: ${{ github.event_name != 'pull_request' }}
+      set-meta-labels: true
+      set-meta-annotations: true
+      meta-images: ${{ vars.DOCKERHUB_USERNAME }}/tp6-img
+
+    secrets:
+      registry-auths: |
+        - registry: docker.io
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}

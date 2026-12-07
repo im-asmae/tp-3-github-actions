@@ -23,6 +23,7 @@ jobs:
           pip install -r requirements-dev.txt
 
       - name: Executer les tests
+        working-directory: ./tp_tests
         run: |
           python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=98
 
@@ -41,7 +42,7 @@ jobs:
       push: ${{ github.event_name != 'pull_request' }}
       set-meta-labels: true
       set-meta-annotations: true
-      meta-images: ${{ vars.DOCKERHUB_USERNAME }}/tp6-img
+      meta-images: ${{ vars.DOCKERHUB_USERNAME }}/tp3-github-actions
 
     secrets:
       registry-auths: |

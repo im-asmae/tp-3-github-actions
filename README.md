@@ -334,5 +334,5 @@ Ce TP a permis de mettre en pratique plusieurs concepts essentiels du DevOps :
 
 **Établissement :** ENIAD  
 **Cours :** DevOps / MLOps
-**Encadrant :** M. Ali El Habchi  
+**Encadrant :** Ali El Habchi  
 **Année universitaire :** 2026–2027
